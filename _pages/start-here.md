@@ -80,6 +80,7 @@ permalink: /start-here/
       <li><a href="/eo-dilution-ebook/">《精油濃度安心使用大全》</a></li>
       <li><a href="/calculator/">精油濃度計算機</a></li>
       <li><a href="/archive/safety/">精油安全與使用文章</a></li>
+      <li><a href="/topics/can-you-eat-essential-oils/">主題整理｜精油可以吃嗎？</a></li>
     </ul>
   </div>
   <div class="resource-card">

@@ -987,6 +987,23 @@ article.post .post-content summary::marker{color:var(--link-color);}
   letter-spacing:0.03em;
 }
 
+/* ---- Series box (same look as post-related) ---- */
+.post-series-current{
+  display:block;
+  font-size:15px;
+  line-height:1.6;
+  color:var(--text-secondary);
+  margin-bottom:4px;
+}
+.post-series + .post-related{margin-top:40px;}
+.post-related a.post-series-more{
+  display:inline-block;
+  margin-top:22px;
+  font-size:14px;
+  color:var(--indigo);
+  letter-spacing:0.03em;
+}
+
 .post-nav{
   display:flex;
   justify-content:space-between;

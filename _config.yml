@@ -3,6 +3,7 @@ description: "當芳療說法互相矛盾時，怎麼判斷？陪你拆解資訊
 plugins:
   - jekyll-sitemap
   - jekyll-feed
+  - jekyll-redirect-from
 author: "雪莉 Sherry"
 email: "sherry.aromatherapy@gmail.com"
 

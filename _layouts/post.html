@@ -30,9 +30,31 @@ layout: default
     <a href="https://portaly.cc/sherry.aromatherapy/support" target="_blank" rel="noopener">→ 這篇有幫助？幫我加點油</a>
   </div>
 
+  {% if page.series %}
+    {% assign series_info = site.data.series[page.series] %}
+    {% assign series_posts = site.posts | where: "series", page.series | sort: "series_order" %}
+    <div class="post-related post-series">
+      <h3><span class="post-related-dot"></span>「{{ series_info.title }}」系列文章</h3>
+      <ul>
+        {% for p in series_posts %}
+        <li>
+          {% if p.url == page.url %}
+          <span class="post-series-current">{{ p.title }}</span><span class="post-related-cat">正在閱讀</span>
+          {% else %}
+          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% if series_info.url %}<a class="post-series-more" href="{{ series_info.url | relative_url }}">看這個主題的閱讀建議 →</a>{% endif %}
+    </div>
+  {% endif %}
+
   {% if page.categories.size > 0 %}
     {% assign related_cat = page.categories | first %}
-    {% assign related_posts = site.categories[related_cat] | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.hidden != true" | slice: 0, 4 %}
+    {% assign related_posts = site.categories[related_cat] | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.hidden != true" %}
+    {% if page.series %}{% assign related_posts = related_posts | where_exp: "p", "p.series != page.series" %}{% endif %}
+    {% assign related_posts = related_posts | slice: 0, 4 %}
     {% if related_posts.size > 0 %}
     <div class="post-related">
       <h3><span class="post-related-dot"></span>你可能也會想看</h3>
