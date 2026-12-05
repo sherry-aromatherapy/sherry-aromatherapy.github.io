@@ -5,18 +5,24 @@ layout: default
 <div class="garden-home">
 
 <figure class="gh-map">
+  <div class="gh-map-inner">
   <img src="{{ '/assets/images/site/garden-map.webp' | relative_url }}" srcset="{{ '/assets/images/site/garden-map-960.webp' | relative_url }} 960w, {{ '/assets/images/site/garden-map.webp' | relative_url }} 1536w" sizes="(max-width: 800px) 100vw, 760px" alt="芳療植物園導覽圖：入口服務台、花田、果園、溫室、書亭與溪邊蒸餾小屋" width="1536" height="1024">
+    <a class="gh-tag gh-tag--me" href="#gh-desk" style="left:11.7%;top:75%"><span class="gh-tag-dot"></span>服務台<span class="gh-tag-sub">・從這裡出發</span></a>
+    <a class="gh-tag" href="{{ '/archive/skincare/' | relative_url }}" style="left:37.6%;top:43%"><span class="gh-tag-dot"></span>溫室<span class="gh-tag-sub">｜肌膚保養</span></a>
+    <a class="gh-tag" href="{{ '/archive/learning/' | relative_url }}" style="left:58.6%;top:59.6%"><span class="gh-tag-dot"></span>書亭<span class="gh-tag-sub">｜學習與書單</span></a>
+    <a class="gh-tag" href="{{ '/archive/hydrosols/' | relative_url }}" style="left:85.3%;top:36%"><span class="gh-tag-dot"></span>蒸餾小屋<span class="gh-tag-sub">｜純露</span></a>
+  </div>
 </figure>
 
 <div class="gh-trail">
 
-<section class="gh-stop">
+<section class="gh-stop" id="gh-desk">
   <div class="gh-rail"><span class="gh-pin gh-pin--me">1</span><span class="gh-path"></span></div>
   <div class="gh-body">
-    <div class="gh-label">歡迎入園</div>
+    <div class="gh-label">服務台</div>
     <div class="gh-hero">
       <div class="gh-hero-text">
-        <h1 class="gh-title">{{ site.title }}</h1>
+        <h1 class="gh-title">芳療是一座植物園</h1>
         <p class="gh-intro">哈囉～你好！我是雪莉，在芳療這座植物園裡待了超過十五年。<br><br>歡迎來到我的觀景點，每篇文章都是一塊解說牌，先拿張地圖，你可以自己慢慢逛。</p>
         <div class="gh-creds"><span>超過 15 年芳療經驗</span><span aria-hidden="true">｜</span><span>3 本著作</span><span aria-hidden="true">｜</span><span>教過上千位學員</span></div>
         <div class="gh-desk">
