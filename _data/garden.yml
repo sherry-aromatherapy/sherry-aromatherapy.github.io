@@ -1,0 +1,34 @@
+# 首頁「植物園全景圖」的區域設定
+# slug 對應 _data/categories.yml；文章數會自動計算
+# featured: true 的區域以深綠色、較寬的區塊呈現
+# note: 篇數後面的附註（可留空）
+# building: true 會以虛線框標示「擴建中」
+zones:
+  - slug: lifestyle
+    code: C
+    featured: true
+    wide: true
+  - slug: judgement
+    code: B
+    featured: true
+  - slug: safety
+    code: A
+    note: 入園先讀
+  - slug: scent
+    code: E
+  - slug: senses
+    code: D
+  - slug: carrier-oils
+    code: F
+  - slug: notes
+    code: K
+  - slug: skincare
+    code: G
+  - slug: womens-health
+    code: H
+  - slug: hydrosols
+    code: I
+    note: 擴建中
+    building: true
+  - slug: learning
+    code: J

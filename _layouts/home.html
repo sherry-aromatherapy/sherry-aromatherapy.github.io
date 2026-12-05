@@ -1,88 +1,139 @@
 ---
 layout: default
 ---
-<div class="hero">
-  <div class="hero-text">
-    <div class="hero-eyebrow">SHERRY'S AROMATHERAPY VIEWPOINT</div>
-    <h1 class="hero-title">{{ site.title }}</h1>
-    <p class="hero-statement">芳療、判斷力與日常使用的書寫。<br>不急著背答案，先把問題想清楚。</p>
-    <div class="hero-buttons">
-      <a href="{{ '/start-here/' | relative_url }}" class="hero-btn hero-btn-primary">從這裡開始</a>
-      <a href="{{ '/sherrybooks/' | relative_url }}" class="hero-btn hero-btn-secondary">看我的書</a>
+{% assign visible_posts = site.posts | where_exp: "p", "p.hidden != true" %}
+<div class="garden-home">
+
+<figure class="gh-map">
+  <img src="{{ '/assets/images/site/garden-map.jpg' | relative_url }}" alt="芳療植物園導覽圖：入口服務台、花田、果園、溫室、書亭與溪邊蒸餾小屋" width="1536" height="1024">
+</figure>
+
+<div class="gh-trail">
+
+<section class="gh-stop">
+  <div class="gh-rail"><span class="gh-pin gh-pin--me">1</span><span class="gh-path"></span></div>
+  <div class="gh-body">
+    <div class="gh-label">歡迎入園</div>
+    <div class="gh-hero">
+      <div class="gh-hero-text">
+        <h1 class="gh-title">{{ site.title }}</h1>
+        <p class="gh-intro">哈囉～你好！我是雪莉，在芳療這座植物園裡待了超過十五年。<br><br>這裡是我的觀景點，每篇文章都是一塊解說牌，先拿張地圖，歡迎你自己慢慢逛。</p>
+        <div class="gh-creds"><span>超過 15 年芳療經驗</span><span aria-hidden="true">｜</span><span>3 本著作</span><span aria-hidden="true">｜</span><span>教過上千位學員</span></div>
+        <div class="gh-desk">
+          <div class="gh-desk-head">
+            <img src="{{ '/assets/images/site/sherry-avatar.png' | relative_url }}" alt="雪莉" width="44" height="44">
+            <div><div class="gh-desk-name">服務台｜解說員雪莉</div><div class="gh-desk-sub">今天想怎麼逛？</div></div>
+          </div>
+          <div class="gh-desk-list">
+            <a href="{{ '/start-here/' | relative_url }}"><span>第一次來，不知道從哪開始</span><span class="gh-go">入園路線 →</span></a>
+            <a href="{{ '/archive/judgement/' | relative_url }}"><span>網路說法互相矛盾，想自己判斷</span><span class="gh-go">查證步道 →</span></a>
+            <a href="{{ '/aroma-consultation/' | relative_url }}"><span>我有自己的情況想問</span><span class="gh-go">找雪莉聊聊 →</span></a>
+          </div>
+        </div>
+      </div>
+      <figure class="gh-books">
+        <img src="{{ '/assets/images/site/hero.jpg' | relative_url }}" alt="《生活裡的芳療小百科》兩版實體書與《看懂植物油》電子書">
+        <figcaption>《生活裡的芳療小百科》兩版實體書與《看懂植物油》電子書</figcaption>
+      </figure>
     </div>
   </div>
-  <div class="hero-image">
-    <img src="{{ '/assets/images/site/hero.jpg' | relative_url }}" alt="《生活裡的芳療小百科》實體書與《看懂植物油》電子書 iPad 畫面擺拍">
+</section>
+
+<section class="gh-stop">
+  <div class="gh-rail"><span class="gh-pin">2</span><span class="gh-path"></span></div>
+  <div class="gh-body">
+    <div class="gh-label">入園須知</div>
+    <div class="gh-rules">
+      <h2>逛之前，先知道這幾件事</h2>
+      <div class="gh-rules-grid">
+        <div><div class="gh-rule-t">安全永遠先於效果</div><div class="gh-rule-d">稀釋、使用對象、使用方式，先確認再開始。</div></div>
+        <div><div class="gh-rule-t">濃度不是越高越好</div><div class="gh-rule-d">芳療的效果，不只取決於濃度。</div><a class="gh-rule-link" href="{{ '/calculator/' | relative_url }}">用濃度計算機算算看 →</a></div>
+        <div><div class="gh-rule-t">說法打架時，回頭看來源</div><div class="gh-rule-d">誰說的、根據什麼，比結論更重要。</div></div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<div class="entry-links">
-  <a href="{{ '/start-here/' | relative_url }}" class="entry-item">
-    <span class="entry-q">想開始學芳療</span>
-    <span class="entry-cta">→ 從這裡開始</span>
-  </a>
-  <a href="{{ '/sherrybooks/' | relative_url }}" class="entry-item">
-    <span class="entry-q">想深入閱讀</span>
-    <span class="entry-cta">→ 看我的書</span>
-  </a>
-  <a href="{{ '/aroma-consultation/' | relative_url }}" class="entry-item">
-    <span class="entry-q">有自己的問題</span>
-    <span class="entry-cta">→ 芳療諮詢</span>
-  </a>
-</div>
-
-{% assign excerpt_sentence_count = 3 %}
-{% assign visible_posts = site.posts | where_exp: "p", "p.hidden != true" %}
-<div class="home-section">
-<div class="section-heading">最新文章</div>
-{% for post in visible_posts limit: 5 %}
-{% assign excerpt_text = post.excerpt | strip_html | strip_newlines %}
-{% assign sentences = excerpt_text | split: "。" %}
-{% assign preview = sentences | slice: 0, excerpt_sentence_count | join: "。" %}
-<div class="post-list-item">
-  <div class="date">{{ post.date | date: "%Y年%m月%d日" }}</div>
-  <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-  <div class="excerpt">{{ preview }}{% if sentences.size > excerpt_sentence_count %}。{% endif %}</div>
-  {% if post.categories.size > 0 %}
-  <div class="cats">
-    {% for cat in post.categories %}<a href="{{ '/archive/' | relative_url }}">{{ cat }}</a>{% endfor %}
+<section class="gh-stop">
+  <div class="gh-rail"><span class="gh-pin">3</span><span class="gh-path"></span></div>
+  <div class="gh-body">
+    <div class="gh-label">植物園全景圖</div>
+    <h2 class="gh-h2">{{ site.data.garden.zones | size }} 個區域，照你的興趣走</h2>
+    <div class="gh-zones">
+      {% for z in site.data.garden.zones %}
+      {% assign zname = site.data.categories[z.slug] %}
+      {% assign zcount = visible_posts | where_exp: "p", "p.categories contains zname" | size %}
+      <a href="{{ '/archive/' | append: z.slug | append: '/' | relative_url }}" class="gh-zone{% if z.featured %} is-featured{% endif %}{% if z.wide %} is-wide{% endif %}{% if z.building %} is-building{% endif %}">
+        <span class="gh-zone-top"><span class="gh-zone-code">{{ z.code }}</span><span class="gh-zone-note">{{ zcount }} 篇{% if z.note %}・{{ z.note }}{% endif %}</span></span>
+        <span class="gh-zone-name">{{ zname }}</span>
+      </a>
+      {% endfor %}
+    </div>
+    <div class="gh-zones-key"><span>深綠色：文章最多的區域</span><span>虛線框：正在擴建</span><a href="{{ '/archive/' | relative_url }}">看全部文章 →</a></div>
   </div>
-  {% endif %}
-</div>
-{% endfor %}
+</section>
 
-<div style="text-align:center; margin-top:30px;">
-  <a href="{{ '/archive/' | relative_url }}" style="font-size:13px; font-weight:500;">→ 查看所有文章</a>
-</div>
-</div>
-
-<div class="home-section">
-  <div class="section-heading">我的書</div>
-  <div class="book-list">
-    <a href="{{ '/eo-dilution-ebook/' | relative_url }}" class="book-item">
-      <span class="book-title">《精油濃度安心使用大全》</span>
-      <span class="book-desc">如果你已經開始使用精油，但常卡在濃度、安全範圍與實際情境判斷。</span>
-    </a>
-    <a href="{{ '/point-of-oil/' | relative_url }}" class="book-item">
-      <span class="book-title">《看懂植物油》</span>
-      <span class="book-desc">如果你面對各種植物油，想知道差異在哪、怎麼選。</span>
-    </a>
-    <a href="https://www.books.com.tw/products/0010898814" class="book-item" target="_blank" rel="noopener">
-      <span class="book-title">《生活裡的芳療小百科》</span>
-      <span class="book-desc">如果你想先建立生活芳療的整體輪廓。</span>
-    </a>
+<section class="gh-stop">
+  <div class="gh-rail"><span class="gh-pin">4</span><span class="gh-path"></span></div>
+  <div class="gh-body">
+    <div class="gh-label">新建立的解說牌</div>
+    <h2 class="gh-h2">最近寫下的</h2>
+    <div class="gh-signs">
+      {% for post in visible_posts limit: 3 %}
+      <a href="{{ post.url | relative_url }}" class="gh-sign">
+        <div class="gh-sign-cat">{{ post.categories | first }}</div>
+        <div class="gh-sign-title">{{ post.title }}</div>
+      </a>
+      {% endfor %}
+    </div>
   </div>
-  <a href="{{ '/sherrybooks/' | relative_url }}" class="section-more">→ 看全部的書</a>
-</div>
+</section>
 
-<div class="home-section home-section--about">
-  <div class="section-heading">關於雪莉</div>
-  <p class="about-teaser">如果我會發光，那是因為，我看過黑暗。<br>哈囉～你好，我是雪莉，深耕芳香療法、巴赫花精與心靈圖卡 15 年，曾在法國有機芳療品牌擔任產品選購顧問十年。</p>
-  <a href="{{ '/info/' | relative_url }}" class="section-more">→ 看完整的故事</a>
-</div>
+<section class="gh-stop">
+  <div class="gh-rail"><span class="gh-pin">5</span><span class="gh-path"></span></div>
+  <div class="gh-body">
+    <div class="gh-label">認識解說員</div>
+    <div class="gh-guide">
+      <img src="{{ '/assets/images/site/sherry-avatar.png' | relative_url }}" alt="雪莉" width="160" height="160">
+      <div>
+        <h2 class="gh-h2">如果我會發光，那是因為，我看過黑暗。</h2>
+        <p>從 2010 年開始，我深耕芳香療法、巴赫花精與心靈圖卡，並曾在法國有機芳療品牌服務十年。</p>
+        <a href="{{ '/info/' | relative_url }}" class="gh-more">看完整的故事 →</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="home-section home-section--subscribe subscribe-section">
-  <div class="section-heading">收到最新內容</div>
-  <p class="subscribe-text">我不固定更新，但有新文章、Podcast、課程或新書時，會透過 Email 通知你。</p>
-  <a href="https://forms.gle/tTikL2YGSpqny3Sa9" class="hero-btn hero-btn-primary" target="_blank" rel="noopener">免費訂閱最新消息</a>
+<section class="gh-stop">
+  <div class="gh-rail"><span class="gh-pin">6</span><span class="gh-path"></span></div>
+  <div class="gh-body">
+    <div class="gh-label">導覽手冊</div>
+    <h2 class="gh-h2 gh-h2--tight">我寫的書，帶回家慢慢看</h2>
+    <p class="gh-sub">把植物園裡的解說整理成書，照你現在卡住的地方挑一本。</p>
+    <div class="gh-bookcards">
+      <a href="https://www.books.com.tw/products/0010898814" target="_blank" rel="noopener" class="gh-bookcard"><div class="gh-book-meta">雪莉 著｜實體書｜麥浩斯出版</div><div class="gh-book-title">《生活裡的芳療小百科》</div><div class="gh-book-desc">想先建立生活芳療的整體輪廓。</div></a>
+      <a href="{{ '/point-of-oil/' | relative_url }}" class="gh-bookcard"><div class="gh-book-meta">雪莉 著｜電子書</div><div class="gh-book-title">《看懂植物油》</div><div class="gh-book-desc">面對各種植物油，想知道差異在哪、怎麼選。</div></a>
+      <a href="{{ '/eo-dilution-ebook/' | relative_url }}" class="gh-bookcard"><div class="gh-book-meta">雪莉 著｜電子書</div><div class="gh-book-title">《精油濃度安心使用大全》</div><div class="gh-book-desc">常卡在濃度、安全範圍與實際情境判斷時。</div></a>
+    </div>
+  </div>
+</section>
+
+<section class="gh-stop gh-stop--last">
+  <div class="gh-rail"><span class="gh-pin gh-pin--me">7</span></div>
+  <div class="gh-body">
+    <div class="gh-label">回到服務台</div>
+    <div class="gh-desk-end">
+      <div class="gh-desk-end-text">
+        <h2>逛到一半卡住了，就來服務台找我。</h2>
+        <p>不知道這個情況該用什麼、怎麼用，或還要不要繼續試？我陪你把情況拆開來看，最後的選擇還是你的。</p>
+      </div>
+      <div class="gh-desk-end-btns">
+        <a href="{{ '/aroma-consultation/' | relative_url }}" class="gh-btn">預約芳療諮詢</a>
+        <a href="https://forms.gle/tTikL2YGSpqny3Sa9" target="_blank" rel="noopener" class="gh-btn gh-btn--line">植物園有新消息時通知我</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
 </div>
