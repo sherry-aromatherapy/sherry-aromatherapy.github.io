@@ -1841,6 +1841,8 @@ article.about{
 
 @media (max-width:640px){
   .garden-home{width:calc(100vw - 32px);}
+  .gh-desk-list a{flex-direction:column;gap:2px;}
+  .gh-desk-head,.gh-desk-list{padding-left:16px;padding-right:16px;}
   .gh-stop{gap:12px;}
   .gh-rail{flex-basis:32px;}
   .gh-pin{width:32px;height:32px;font-size:14px;}
