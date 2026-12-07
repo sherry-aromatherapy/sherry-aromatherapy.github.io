@@ -4,6 +4,9 @@
 # note: 篇數後面的附註（可留空）
 # building: true 會以虛線框標示「擴建中」
 zones:
+  - slug: safety
+    code: A
+    note: 入境先讀
   - slug: lifestyle
     code: C
     featured: true
@@ -11,9 +14,6 @@ zones:
   - slug: judgement
     code: B
     featured: true
-  - slug: safety
-    code: A
-    note: 入境先讀
   - slug: scent
     code: E
   - slug: senses
