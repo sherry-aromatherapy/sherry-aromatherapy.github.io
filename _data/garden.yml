@@ -1,4 +1,4 @@
-# 首頁「植物園全景圖」的區域設定
+# 首頁「國度全景圖」的區域設定
 # slug 對應 _data/categories.yml；文章數會自動計算
 # featured: true 的區域以深綠色、較寬的區塊呈現
 # note: 篇數後面的附註（可留空）
@@ -13,7 +13,7 @@ zones:
     featured: true
   - slug: safety
     code: A
-    note: 入園先讀
+    note: 入境先讀
   - slug: scent
     code: E
   - slug: senses
