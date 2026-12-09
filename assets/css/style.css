@@ -1765,10 +1765,12 @@ article.about{
 .gh-h2--tight{margin-bottom:6px;}
 .gh-sub{margin:0 0 20px;color:var(--text-secondary);font-size:15px;}
 
-.gh-hero{display:flex;flex-wrap:wrap;gap:40px;align-items:center;}
-.gh-hero-text{flex:1 1 420px;min-width:0;}
+.gh-hero{display:block;}
+.gh-hero-text{max-width:820px;}
+.gh-hero-row{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start;}
+.gh-hero-row .gh-desk{flex:1 1 400px;min-width:0;max-width:none;}
 .gh-title{font-family:var(--font-serif);font-size:44px;line-height:1.35;letter-spacing:.04em;color:var(--primary);margin:4px 0 14px;font-weight:700;}
-.gh-intro{font-family:var(--font-serif);font-size:19px;line-height:1.8;color:var(--primary-dark);margin:0 0 20px;max-width:540px;}
+.gh-intro{font-family:var(--font-serif);font-size:19px;line-height:1.8;color:var(--primary-dark);margin:0 0 20px;}
 .gh-creds{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--primary-dark);font-weight:500;margin-bottom:28px;}
 .gh-creds span[aria-hidden]{color:#B9C2B1;}
 .gh-desk{background:var(--surface-color);border:1px solid var(--border-light);border-radius:16px;overflow:hidden;max-width:520px;}
@@ -1783,6 +1785,7 @@ article.about{
 .gh-desk-list a:hover .gh-go{text-decoration:underline;text-underline-offset:4px;}
 .gh-go{font-weight:500;white-space:nowrap;color:var(--link-color);}
 .gh-books{flex:1 1 360px;min-width:0;margin:0;}
+.gh-books figcaption{line-height:1.6;}
 .gh-books img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:16px;display:block;}
 .gh-books figcaption{font-size:13px;color:var(--text-secondary);margin-top:10px;}
 
