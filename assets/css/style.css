@@ -153,7 +153,7 @@ nav.site-nav .site-logo::before{
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Cpath fill='%23ec827c' fill-rule='evenodd' d='M8 0C3.6 0 0 3.5 0 7.9 0 13.6 8 20 8 20s8-6.4 8-12.1C16 3.5 12.4 0 8 0zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'/%3E%3C/svg%3E") center/contain no-repeat;
   margin-right:7px;
   position:relative;
-  top:0.08em;
+  top:1px;
 }
 .nav-links{
   display:flex;
