@@ -1,5 +1,6 @@
 ---
 title: "從這裡開始"
+description: "第一次來，不知道從哪篇看起？選一個最像你的情況開始。"
 layout: page
 permalink: /start-here/
 ---

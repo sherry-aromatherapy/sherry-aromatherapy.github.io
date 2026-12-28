@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "搜尋"
+description: "想找某支精油或某個問題？輸入關鍵字，搜尋雪莉的文章。"
 permalink: /search/
 ---
 

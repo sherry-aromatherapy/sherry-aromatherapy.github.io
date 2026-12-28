@@ -1,5 +1,6 @@
 ---
 title: "關於雪莉"
+description: "芳療資料看很多，還是不知道該信誰？我是雪莉，陪你把問題拆開來看。"
 layout: about
 permalink: /info/
 ---

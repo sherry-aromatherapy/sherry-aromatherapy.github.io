@@ -1,5 +1,6 @@
 ---
 title: "小工具"
+description: "算精油滴數，或抽張牌換個角度想。免登入，打開就能用。"
 layout: page
 permalink: /tools/
 ---

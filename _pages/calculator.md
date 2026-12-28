@@ -1,5 +1,6 @@
 ---
 title: "精油濃度計算機"
+description: "精油該加幾滴？輸入容量和濃度，馬上算給你。"
 layout: page
 permalink: /calculator/
 ---

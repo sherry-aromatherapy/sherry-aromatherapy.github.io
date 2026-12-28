@@ -1,5 +1,6 @@
 ---
 title: "《看懂植物油》：從芳療角度出發建立你的選油判斷力"
+description: "精油換了好幾瓶，植物油還是同一瓶？一本陪你學會選油的書。"
 layout: page
 permalink: /point-of-oil/
 ---

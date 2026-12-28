@@ -1,5 +1,6 @@
 ---
 title: "課程與工作坊"
+description: "想更有系統地認識精油與植物油？看看目前規劃的課程方向。"
 layout: page
 permalink: /courses/
 ---

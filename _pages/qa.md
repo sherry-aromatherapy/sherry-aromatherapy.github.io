@@ -1,5 +1,6 @@
 ---
 title: "主題 Q&A"
+description: "芳療問題卡住了？來線上直播直接問，免費參加。"
 layout: page
 permalink: /qa/
 ---

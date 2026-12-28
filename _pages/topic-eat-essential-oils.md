@@ -1,5 +1,6 @@
 ---
 title: "精油可以吃嗎？"
+description: "精油可以吃嗎？四篇文章，從三分鐘的答案到完整說明，挑一篇開始。"
 layout: page
 permalink: /topics/can-you-eat-essential-oils/
 ---

@@ -1,5 +1,6 @@
 ---
 title: "學習與諮詢"
+description: "想學得更深入，或聊聊自己的情況？書、Q&A、課程、諮詢都在這。"
 layout: page
 permalink: /learn/
 ---

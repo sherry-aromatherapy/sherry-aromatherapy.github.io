@@ -1,5 +1,6 @@
 ---
 title: "芳療諮詢"
+description: "不知道該用什麼、還要不要繼續試？帶著現況來，一起看下一步。"
 layout: page
 permalink: /aroma-consultation/
 ---

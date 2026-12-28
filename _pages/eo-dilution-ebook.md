@@ -1,5 +1,6 @@
 ---
 title: "《精油濃度安心使用大全》"
+description: "精油濃度怎樣才算剛好？一本陪你學會自己判斷的電子書。"
 layout: page
 permalink: /eo-dilution-ebook/
 ---

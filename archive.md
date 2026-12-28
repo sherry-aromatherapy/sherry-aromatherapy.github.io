@@ -1,6 +1,7 @@
 ---
 layout: page
 title: "雪莉的文章"
+description: "想找哪個芳療主題？依分類慢慢逛，雪莉的文章都在這裡。"
 permalink: /archive/
 ---
 

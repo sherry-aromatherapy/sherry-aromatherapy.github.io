@@ -1,5 +1,6 @@
 ---
 title: "我的書"
+description: "濃度怎麼抓、植物油怎麼選？從你最想弄懂的那本開始。"
 layout: page
 permalink: /sherrybooks/
 ---
