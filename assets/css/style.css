@@ -894,6 +894,34 @@ article.post .post-content figcaption{
 article.post .post-content a{
   border-bottom:1px solid var(--link-color);
 }
+/* 延伸閱讀卡片 */
+article.post .post-content a.read-more-card{
+  display:block;
+  padding:14px 18px;
+  background:var(--accent-light);
+  border:none;
+  border-radius:12px;
+  color:var(--primary-dark);
+  font-weight:600;
+  line-height:1.6;
+  text-decoration:none;
+  transition:background .2s;
+}
+article.post .post-content a.read-more-card:hover{
+  background:var(--border-light);
+}
+article.post .post-content a.read-more-card::after{
+  content:" →";
+  color:var(--accent);
+}
+article.post .post-content .read-more-label{
+  display:block;
+  margin-bottom:2px;
+  font-size:13px;
+  font-weight:500;
+  letter-spacing:0.08em;
+  color:var(--text-secondary);
+}
 article.post .post-content hr{
   border:none;
   height:0;
