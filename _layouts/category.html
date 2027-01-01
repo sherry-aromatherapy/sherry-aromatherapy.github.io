@@ -1,7 +1,11 @@
 ---
 layout: default
 ---
-<article class="page">
+{%- assign zone_slug = "" -%}
+{%- for item in site.data.categories -%}{%- if item[1] == page.category_name -%}{%- assign zone_slug = item[0] -%}{%- endif -%}{%- endfor -%}
+{%- assign zone = site.data.garden.zones | where: "slug", zone_slug | first -%}
+<article class="page page--zone">
+  {% if zone %}{% include zone-image.html slug=zone_slug focus=zone.focus class="post-hero" %}{% endif %}
   <h1>{{ page.title }}</h1>
   <div class="page-content">
 

@@ -3,32 +3,45 @@
 # featured: true 的區域以深綠色、較寬的區塊呈現
 # note: 篇數後面的附註（可留空）
 # building: true 會以虛線框標示「擴建中」
+# focus: 區域插圖裁成長條時，上下對齊的位置（0 最上、100 最下）
+# 插圖檔名：assets/images/site/zone-分類代號.webp
 zones:
   - slug: safety
     code: A
+    focus: 50
     note: 入境先讀
   - slug: lifestyle
     code: C
+    focus: 45
     featured: true
     wide: true
   - slug: judgement
     code: B
+    focus: 60
     featured: true
   - slug: scent
     code: E
+    focus: 72
   - slug: senses
     code: D
+    focus: 42
   - slug: carrier-oils
     code: F
+    focus: 50
   - slug: notes
     code: K
+    focus: 64
   - slug: skincare
     code: G
+    focus: 46
   - slug: womens-health
     code: H
+    focus: 58
   - slug: hydrosols
     code: I
+    focus: 52
     note: 擴建中
     building: true
   - slug: learning
     code: J
+    focus: 52

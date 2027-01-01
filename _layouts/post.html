@@ -1,12 +1,53 @@
 ---
 layout: default
 ---
-<article class="post">
+{%- comment -%} 這篇文章屬於哪一區（用第一個分類） {%- endcomment -%}
+{%- assign main_cat = page.categories | first -%}
+{%- assign zone_slug = "" -%}
+{%- for item in site.data.categories -%}{%- if item[1] == main_cat -%}{%- assign zone_slug = item[0] -%}{%- endif -%}{%- endfor -%}
+{%- assign zone = site.data.garden.zones | where: "slug", zone_slug | first -%}
+{%- assign is_essay = false -%}
+{%- if zone_slug == "notes" -%}{%- assign is_essay = true -%}{%- endif -%}
+
+{%- comment -%} 閱讀時間：以每分鐘 400 字估算 {%- endcomment -%}
+{%- assign char_count = content | strip_html | strip_newlines | remove: " " | size -%}
+{%- assign read_minutes = char_count | plus: 200 | divided_by: 400 | at_least: 1 -%}
+
+{%- comment -%} 下一站：手動指定（next_stop）> 系列的下一篇 > 同一區更早的一篇（到底就回到最新） {%- endcomment -%}
+{%- assign next_post = nil -%}
+{%- if page.next_stop -%}
+  {%- assign next_post = site.posts | where: "slug", page.next_stop | first -%}
+{%- endif -%}
+{%- if page.series -%}
+  {%- assign series_info = site.data.series[page.series] -%}
+  {%- assign series_posts = site.posts | where: "series", page.series | sort: "series_order" -%}
+  {%- assign next_order = page.series_order | plus: 1 -%}
+  {%- if next_post == nil -%}
+    {%- for p in series_posts -%}{%- if p.series_order == next_order -%}{%- assign next_post = p -%}{%- endif -%}{%- endfor -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if next_post == nil and main_cat -%}
+  {%- assign passed = false -%}
+  {%- assign first_other = nil -%}
+  {%- for p in site.categories[main_cat] -%}
+    {%- if p.url == page.url -%}{%- assign passed = true -%}{%- continue -%}{%- endif -%}
+    {%- if p.hidden -%}{%- continue -%}{%- endif -%}
+    {%- if page.series and p.series == page.series -%}{%- continue -%}{%- endif -%}
+    {%- if first_other == nil -%}{%- assign first_other = p -%}{%- endif -%}
+    {%- if passed -%}{%- assign next_post = p -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if next_post == nil -%}{%- assign next_post = first_other -%}{%- endif -%}
+{%- endif -%}
+
+{%- comment -%} 標題在「：」「？」後面優先換行 {%- endcomment -%}
+{%- assign title_html = page.title | replace: "？」", "&#xFF1F;」" | replace: "？", "？</span><span>" | replace: "：", "：</span><span>" -%}
+
+<article class="post{% if is_essay %} post--essay{% endif %}">
+  {% if zone %}{% include zone-image.html slug=zone_slug focus=zone.focus class="post-hero" %}{% endif %}
   <div class="post-header">
-    <div class="date">{{ page.date | date: "%Y年%m月%d日" }}</div>
-    <h1>{{ page.title }}</h1>
     {% if page.categories.size > 0 %}
-    <div class="post-tags">
+    <div class="post-zone">
+      {% if zone %}<span class="post-zone-code" aria-hidden="true">{{ zone.code }}</span>{% endif %}
       {% for cat in page.categories %}
         {% assign cat_slug = cat %}
         {% for item in site.data.categories %}
@@ -16,69 +57,54 @@ layout: default
       {% endfor %}
     </div>
     {% endif %}
+    <h1><span>{{ title_html }}</span></h1>
+    {% if page.subtitle %}<p class="post-subtitle">{{ page.subtitle }}</p>{% endif %}
+    <div class="post-meta">雪莉・{{ page.date | date: "%Y年%m月%d日" }}・{% if read_minutes > 30 %}長篇，可以分次讀{% else %}約 {{ read_minutes }} 分鐘讀完{% endif %}</div>
   </div>
 
   <div class="post-content">
     {{ content }}
   </div>
 
+  {% capture signoff %}
   <div class="post-signoff">
     <p>謝謝你讀到這裡。<br>如果這篇文章讓你多想到了一個問題，<br>或和我有不一樣的想法，<br>也歡迎到 <a href="https://www.instagram.com/sherry.aromatherapy/" target="_blank" rel="noopener">IG</a> 找我聊聊。</p>
   </div>
+  {% endcapture %}
 
+  {% if is_essay %}{{ signoff }}{% endif %}
+
+  {% if next_post %}
+    {% assign next_cat = next_post.categories | first %}
+    {% assign next_slug = zone_slug %}
+    {% for item in site.data.categories %}{% if item[1] == next_cat %}{% assign next_slug = item[0] %}{% endif %}{% endfor %}
+    {% assign next_zone = site.data.garden.zones | where: "slug", next_slug | first %}
+    {% capture next_note %}{{ page.next_note | default: next_post.description | default: next_post.excerpt | strip_html | strip_newlines | strip | truncate: 62, "⋯⋯" }}{% endcapture %}
+  <a class="next-stop" href="{{ next_post.url | relative_url }}">
+    {% if next_zone %}{% include zone-image.html slug=next_slug focus=next_zone.focus class="next-stop-image" sizes="(max-width: 767px) 90vw, 680px" lazy=true %}{% endif %}
+    <span class="next-stop-body">
+      <span class="next-stop-label">{% if is_essay %}想再坐一會兒的話{% else %}下一站{% endif %}</span>
+      <span class="next-stop-title">{{ next_post.title }}</span>
+      <span class="next-stop-note">{{ next_note }}</span>
+      <span class="next-stop-go">{% if is_essay %}慢慢讀{% else %}接著讀{% endif %} →</span>
+    </span>
+  </a>
+  {% endif %}
+
+  {% if page.series %}
+  <div class="post-route">
+    <div class="post-route-dots" aria-hidden="true">{% for p in series_posts %}<span{% if p.url == page.url %} class="is-here"{% endif %}></span>{% endfor %}</div>
+    「{{ series_info.title }}」路線，你在第 {{ page.series_order }} 站，共 {{ series_posts.size }} 站
+    {% if series_info.url %}<br><a href="{{ series_info.url | relative_url }}">看完整路線</a>{% endif %}
+  </div>
+  {% elsif zone %}
+  <div class="post-route"><a href="{{ '/archive/' | relative_url }}{{ zone_slug }}/">逛逛「{{ main_cat }}」的其他文章</a></div>
+  {% endif %}
+
+  {% unless is_essay %}
+  {{ signoff }}
   <div class="post-support">
     <a href="https://portaly.cc/sherry.aromatherapy/support" target="_blank" rel="noopener">→ 這篇有幫助？幫我加點油</a>
   </div>
-
-  {% if page.series %}
-    {% assign series_info = site.data.series[page.series] %}
-    {% assign series_posts = site.posts | where: "series", page.series | sort: "series_order" %}
-    <div class="post-related post-series">
-      <h3><span class="post-related-dot"></span>「{{ series_info.title }}」系列文章</h3>
-      <ul>
-        {% for p in series_posts %}
-        <li>
-          {% if p.url == page.url %}
-          <span class="post-series-current">{{ p.title }}</span><span class="post-related-cat">正在閱讀</span>
-          {% else %}
-          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
-          {% endif %}
-        </li>
-        {% endfor %}
-      </ul>
-      {% if series_info.url %}<a class="post-series-more" href="{{ series_info.url | relative_url }}">看這個主題的閱讀建議 →</a>{% endif %}
-    </div>
-  {% endif %}
-
-  {% if page.categories.size > 0 %}
-    {% assign related_cat = page.categories | first %}
-    {% assign related_posts = site.categories[related_cat] | where_exp: "p", "p.url != page.url" | where_exp: "p", "p.hidden != true" %}
-    {% if page.series %}{% assign related_posts = related_posts | where_exp: "p", "p.series != page.series" %}{% endif %}
-    {% assign related_posts = related_posts | slice: 0, 4 %}
-    {% if related_posts.size > 0 %}
-    <div class="post-related">
-      <h3><span class="post-related-dot"></span>你可能也會想看</h3>
-      <ul>
-        {% for p in related_posts %}
-        <li>
-          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
-          {% if p.categories.size > 0 %}<span class="post-related-cat">{{ p.categories | first }}</span>{% endif %}
-        </li>
-        {% endfor %}
-      </ul>
-    </div>
-    {% endif %}
-  {% endif %}
-
-  <div class="post-nav">
-    {% if page.previous %}
-      <a href="{{ page.previous.url | relative_url }}">← {{ page.previous.title }}</a>
-    {% else %}
-      <span></span>
-    {% endif %}
-    <div class="spacer"></div>
-    {% if page.next %}
-      <a href="{{ page.next.url | relative_url }}">{{ page.next.title }} →</a>
-    {% endif %}
-  </div>
+  {% endunless %}
 </article>
